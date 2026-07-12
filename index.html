@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#05070a" />
+    <meta name="description" content="Raise your hand to open the bloom. Camera stays on your device." />
+    <title>Bloom</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Outfit:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      .font-check-display {
+        font-family: "Cormorant Garamond", Georgia, serif;
+      }
+      .font-check-body {
+        font-family: "Outfit", "Avenir Next", sans-serif;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="bloom-canvas" class="font-check-body" aria-hidden="true"></canvas>
+
+      <!-- Camera is a hidden sensor only. Never shown. -->
+      <video
+        id="camera"
+        class="sensor"
+        playsinline
+        muted
+        autoplay
+        aria-hidden="true"
+      ></video>
+
+      <div id="gate" class="panel gate">
+        <p class="eyebrow font-check-body">Bloom</p>
+        <h1 class="font-check-display">Raise your hand</h1>
+        <p class="lede font-check-body">
+          Allow the camera, then lift a hand into the frame.
+          The higher you raise it, the more the flower opens. Lower it, and it closes.
+        </p>
+        <p class="tip font-check-body">
+          Your camera feed is never shown back to you. Nothing leaves this screen.
+        </p>
+        <button id="start-btn" class="font-check-body" type="button">Start</button>
+        <p id="gate-error" class="error font-check-body" hidden></p>
+      </div>
+
+      <div id="experience" class="experience" hidden>
+        <p id="status" class="status font-check-display">Looking for your hand</p>
+
+        <div class="hud">
+          <div class="cues" aria-live="polite">
+            <div class="cue" id="cue-raise" data-active="false">
+              <span class="cue-label font-check-body">Raise your hand</span>
+              <div class="meter"><i id="meter-raise"></i></div>
+            </div>
+          </div>
+
+          <p id="guide" class="guide font-check-display">Raise a hand into the frame.</p>
+
+          <div class="bloom-meter" aria-hidden="true">
+            <div id="bloom-fill"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
