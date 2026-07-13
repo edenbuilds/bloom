@@ -53,7 +53,19 @@ body {
   height: 100%;
   display: block;
   background: var(--bg);
+  object-fit: cover;
+  object-position: center 38%;
   z-index: 0;
+}
+
+#bloom-canvas.fit-contain {
+  object-fit: contain;
+  object-position: center;
+}
+
+#bloom-canvas.fit-cover {
+  object-fit: cover;
+  object-position: center 38%;
 }
 
 /* Hidden camera sensor: still has real pixels for MediaPipe, never visible. */
