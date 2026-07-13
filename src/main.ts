@@ -21,6 +21,12 @@ const BLOOM_SMOOTH = 4.2;
 const player = new FramePlayer(canvas);
 const vision = new VisionEngine();
 
+const resizeObserver = new ResizeObserver(() => player.resize());
+resizeObserver.observe(document.documentElement);
+window.addEventListener("orientationchange", () => {
+  requestAnimationFrame(() => player.resize());
+});
+
 let raiseSmooth = 0;
 let bloom = 0;
 let lastTs = 0;
@@ -161,15 +167,7 @@ startBtn.addEventListener("click", () => {
 
 void (async () => {
   try {
-    const img = new Image();
-    img.src = "/tulip/poster.jpg";
-    await img.decode();
-    const ctx = canvas.getContext("2d");
-    if (ctx) {
-      canvas.width = img.naturalWidth || 1920;
-      canvas.height = img.naturalHeight || 1080;
-      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-    }
+    await player.drawPoster("/tulip/poster.jpg");
   } catch {
     // Poster is optional.
   }
