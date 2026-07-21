@@ -171,23 +171,24 @@ startBtn.addEventListener("click", () => {
 });
 
 void (async () => {
-  try {
-    await player.drawPoster("/tulip/poster.jpg");
-  } catch {
-    // Poster is optional.
-  }
+  startBtn.textContent = "Preparing…";
+  startBtn.disabled = true;
+  gateError.hidden = true;
+
+  // Show the poster while the frame bundle downloads.
+  void player.drawPoster("/tulip/poster.jpg").catch(() => undefined);
 
   try {
-    startBtn.textContent = "Preparing…";
-    startBtn.disabled = true;
     await preloadFrames();
-    // Warm vision models in the background while she reads.
     void vision.init().catch(() => undefined);
     startBtn.textContent = "Start";
     startBtn.disabled = false;
   } catch (err) {
     console.error(err);
-    startBtn.textContent = "Start";
+    startBtn.textContent = "Try again";
     startBtn.disabled = false;
+    gateError.textContent =
+      "Could not load the bloom. Check your connection, refresh the page, and try again.";
+    gateError.hidden = false;
   }
 })();
