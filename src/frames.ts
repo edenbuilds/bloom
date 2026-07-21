@@ -12,14 +12,15 @@ export class FramePlayer {
   private bitmaps: ImageBitmap[] = [];
   private lastProgress = -1;
   private ready = false;
-  private fitMode: "contain" | "cover" | null = null;
+  private sourceWidth = 1920;
+  private sourceHeight = 1080;
 
   constructor(canvas: HTMLCanvasElement) {
     const ctx = canvas.getContext("2d", { alpha: false, desynchronized: true });
     if (!ctx) throw new Error("Canvas unsupported");
     this.canvas = canvas;
     this.ctx = ctx;
-    this.applyFit();
+    this.updateLayout();
   }
 
   get isReady() {
@@ -30,26 +31,58 @@ export class FramePlayer {
     return this.bitmaps.length;
   }
 
-  /** Toggle CSS object-fit mode so the GPU scales frames — no per-frame rescale. */
-  applyFit() {
+  /**
+   * Position the canvas with CSS dimensions on resize only.
+   * The bitmap stays at native resolution; the browser GPU-scales it.
+   * More reliable than object-fit on <canvas>, which Safari often ignores.
+   */
+  updateLayout() {
     const vw = Math.max(1, window.innerWidth);
     const vh = Math.max(1, window.innerHeight);
+    const imgW = this.sourceWidth;
+    const imgH = this.sourceHeight;
+    const imgAspect = imgW / imgH;
     const viewAspect = vw / vh;
     const useContain = vw <= 768 || viewAspect < 0.85;
-    const mode = useContain ? "contain" : "cover";
-    if (mode === this.fitMode) return;
-    this.fitMode = mode;
-    this.canvas.classList.toggle("fit-contain", useContain);
-    this.canvas.classList.toggle("fit-cover", !useContain);
+
+    let dw: number;
+    let dh: number;
+    let dx: number;
+    let dy: number;
+
+    if (useContain) {
+      if (viewAspect > imgAspect) {
+        dh = vh;
+        dw = dh * imgAspect;
+      } else {
+        dw = vw;
+        dh = dw / imgAspect;
+      }
+      dx = (vw - dw) / 2;
+      dy = (vh - dh) / 2;
+    } else {
+      const scale = Math.max(vw / imgW, vh / imgH);
+      dw = imgW * scale;
+      dh = imgH * scale;
+      dx = (vw - dw) * 0.5;
+      dy = (vh - dh) * 0.38;
+    }
+
+    this.canvas.style.left = `${dx}px`;
+    this.canvas.style.top = `${dy}px`;
+    this.canvas.style.width = `${dw}px`;
+    this.canvas.style.height = `${dh}px`;
   }
 
   async drawPoster(url: string) {
     const img = new Image();
     img.src = url;
     await img.decode();
-    this.canvas.width = img.naturalWidth || 1920;
-    this.canvas.height = img.naturalHeight || 1080;
-    this.applyFit();
+    this.sourceWidth = img.naturalWidth || 1920;
+    this.sourceHeight = img.naturalHeight || 1080;
+    this.canvas.width = this.sourceWidth;
+    this.canvas.height = this.sourceHeight;
+    this.updateLayout();
     this.ctx.drawImage(img, 0, 0, this.canvas.width, this.canvas.height);
   }
 
@@ -70,9 +103,11 @@ export class FramePlayer {
     const buffer = await binRes.arrayBuffer();
     const bytes = new Uint8Array(buffer);
 
+    this.sourceWidth = manifest.width;
+    this.sourceHeight = manifest.height;
     this.canvas.width = manifest.width;
     this.canvas.height = manifest.height;
-    this.applyFit();
+    this.updateLayout();
 
     let offset = 0;
     const total = manifest.frames.length;

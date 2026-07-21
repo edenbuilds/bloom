@@ -21,15 +21,15 @@ const BLOOM_SMOOTH = 4.2;
 const player = new FramePlayer(canvas);
 const vision = new VisionEngine();
 
-let fitTimer = 0;
-function scheduleFitUpdate() {
-  window.clearTimeout(fitTimer);
-  fitTimer = window.setTimeout(() => player.applyFit(), 120);
+let layoutTimer = 0;
+function scheduleLayoutUpdate() {
+  window.clearTimeout(layoutTimer);
+  layoutTimer = window.setTimeout(() => player.updateLayout(), 120);
 }
 
-window.addEventListener("resize", scheduleFitUpdate, { passive: true });
+window.addEventListener("resize", scheduleLayoutUpdate, { passive: true });
 window.addEventListener("orientationchange", () => {
-  requestAnimationFrame(() => player.applyFit());
+  requestAnimationFrame(() => player.updateLayout());
 });
 
 let raiseSmooth = 0;

@@ -46,14 +46,25 @@ export class VisionEngine {
 
   async init() {
     const vision = await FilesetResolver.forVisionTasks(WASM);
-    this.hands = await HandLandmarker.createFromOptions(vision, {
-      baseOptions: { modelAssetPath: HAND_MODEL, delegate: "GPU" },
-      runningMode: "VIDEO",
+    const options = {
+      runningMode: "VIDEO" as const,
       numHands: 2,
       minHandDetectionConfidence: 0.35,
       minHandPresenceConfidence: 0.35,
       minTrackingConfidence: 0.35,
-    });
+    };
+
+    try {
+      this.hands = await HandLandmarker.createFromOptions(vision, {
+        baseOptions: { modelAssetPath: HAND_MODEL, delegate: "GPU" },
+        ...options,
+      });
+    } catch {
+      this.hands = await HandLandmarker.createFromOptions(vision, {
+        baseOptions: { modelAssetPath: HAND_MODEL, delegate: "CPU" },
+        ...options,
+      });
+    }
     this.ready = true;
   }
 
