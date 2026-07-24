@@ -110,9 +110,15 @@ function tick(ts: number) {
   requestAnimationFrame(tick);
 }
 
+function loadLabel(progress: number) {
+  if (progress < 0.55) return `Downloading ${Math.round(progress * 100)}%`;
+  if (progress < 1) return `Opening ${Math.round(progress * 100)}%`;
+  return "Start";
+}
+
 async function preloadFrames() {
   await player.load("/tulip/manifest.json", "/tulip/frames.bin", (p) => {
-    startBtn.textContent = `Preparing ${Math.round(p * 100)}%`;
+    startBtn.textContent = loadLabel(p);
   });
 }
 
@@ -171,16 +177,13 @@ startBtn.addEventListener("click", () => {
 });
 
 void (async () => {
-  startBtn.textContent = "Preparing…";
+  startBtn.textContent = "Downloading…";
   startBtn.disabled = true;
   gateError.hidden = true;
 
-  // Show the poster while the frame bundle downloads.
-  void player.drawPoster("/tulip/poster.jpg").catch(() => undefined);
-
   try {
+    await player.drawPoster("/tulip/poster.jpg");
     await preloadFrames();
-    void vision.init().catch(() => undefined);
     startBtn.textContent = "Start";
     startBtn.disabled = false;
   } catch (err) {

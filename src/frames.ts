@@ -6,17 +6,31 @@ export type Manifest = {
   frames: number[];
 };
 
+function isMobileLayout() {
+  const vw = Math.max(1, window.innerWidth);
+  const vh = Math.max(1, window.innerHeight);
+  return vw <= 768 || vw / vh < 0.85;
+}
+
 export class FramePlayer {
   private canvas: HTMLCanvasElement;
   private ctx: CanvasRenderingContext2D;
-  private bitmaps: ImageBitmap[] = [];
+  private bytes = new Uint8Array();
+  private frameSizes: number[] = [];
+  private frameOffsets: number[] = [];
+  private bitmapCache = new Map<number, ImageBitmap>();
   private lastProgress = -1;
   private ready = false;
   private sourceWidth = 1920;
   private sourceHeight = 1080;
+  private decodeWidth: number | undefined;
+  private drawToken = 0;
 
   constructor(canvas: HTMLCanvasElement) {
-    const ctx = canvas.getContext("2d", { alpha: false, desynchronized: true });
+    const ctx = canvas.getContext("2d", {
+      alpha: false,
+      desynchronized: !isMobileLayout(),
+    });
     if (!ctx) throw new Error("Canvas unsupported");
     this.canvas = canvas;
     this.ctx = ctx;
@@ -28,14 +42,9 @@ export class FramePlayer {
   }
 
   get frameCount() {
-    return this.bitmaps.length;
+    return this.frameSizes.length;
   }
 
-  /**
-   * Position the canvas with CSS dimensions on resize only.
-   * The bitmap stays at native resolution; the browser GPU-scales it.
-   * More reliable than object-fit on <canvas>, which Safari often ignores.
-   */
   updateLayout() {
     const vw = Math.max(1, window.innerWidth);
     const vh = Math.max(1, window.innerHeight);
@@ -43,7 +52,7 @@ export class FramePlayer {
     const imgH = this.sourceHeight;
     const imgAspect = imgW / imgH;
     const viewAspect = vw / vh;
-    const useContain = vw <= 768 || viewAspect < 0.85;
+    const useContain = isMobileLayout();
 
     let dw: number;
     let dh: number;
@@ -75,9 +84,11 @@ export class FramePlayer {
   }
 
   async drawPoster(url: string) {
+    if (this.ready) return;
     const img = new Image();
     img.src = url;
     await img.decode();
+    if (this.ready) return;
     this.sourceWidth = img.naturalWidth || 1920;
     this.sourceHeight = img.naturalHeight || 1080;
     this.canvas.width = this.sourceWidth;
@@ -91,75 +102,132 @@ export class FramePlayer {
     framesUrl: string,
     onProgress?: (p: number) => void,
   ) {
-    const [manifestRes, binRes] = await Promise.all([
-      fetch(manifestUrl),
-      fetch(framesUrl),
-    ]);
-    if (!manifestRes.ok || !binRes.ok) {
-      throw new Error("Could not load the tulip frames.");
+    onProgress?.(0.02);
+    const manifestRes = await fetch(manifestUrl);
+    if (!manifestRes.ok) {
+      throw new Error("Could not load the tulip manifest.");
     }
 
     const manifest = (await manifestRes.json()) as Manifest;
-    const buffer = await binRes.arrayBuffer();
-    const bytes = new Uint8Array(buffer);
+    onProgress?.(0.08);
 
+    const binRes = await fetch(framesUrl);
+    if (!binRes.ok) {
+      throw new Error("Could not load the tulip frames.");
+    }
+
+    const buffer = await binRes.arrayBuffer();
+    onProgress?.(0.55);
+
+    this.bytes = new Uint8Array(buffer);
     this.sourceWidth = manifest.width;
     this.sourceHeight = manifest.height;
+    this.decodeWidth = isMobileLayout()
+      ? Math.min(960, Math.max(480, Math.round(window.innerWidth * 1.5)))
+      : undefined;
+
+    this.frameSizes = manifest.frames;
+    this.frameOffsets = [];
+    let offset = 0;
+    for (const size of manifest.frames) {
+      this.frameOffsets.push(offset);
+      offset += size;
+    }
+
     this.canvas.width = manifest.width;
     this.canvas.height = manifest.height;
     this.updateLayout();
+    this.clearBitmapCache();
 
-    let offset = 0;
-    const total = manifest.frames.length;
-    this.bitmaps = [];
-
-    // Decode in small batches so the main thread stays responsive.
-    const batch = 8;
-    for (let i = 0; i < total; i += batch) {
-      const end = Math.min(total, i + batch);
-      const jobs: Promise<ImageBitmap>[] = [];
-      for (let j = i; j < end; j++) {
-        const size = manifest.frames[j];
-        const slice = bytes.subarray(offset, offset + size);
-        offset += size;
-        const blob = new Blob([slice], { type: "image/jpeg" });
-        jobs.push(createImageBitmap(blob));
-      }
-      const decoded = await Promise.all(jobs);
-      this.bitmaps.push(...decoded);
-      onProgress?.(end / total);
-      await new Promise((r) => requestAnimationFrame(r));
-    }
-
+    onProgress?.(0.85);
     this.ready = true;
-    this.drawProgress(0);
+    await this.drawProgress(0);
+    onProgress?.(1);
   }
 
-  /** progress 0..1 with soft crossfade between neighboring frames */
   setProgress(progress: number) {
-    if (!this.ready || this.bitmaps.length === 0) return;
+    if (!this.ready || this.frameSizes.length === 0) return;
     const clamped = Math.min(1, Math.max(0, progress));
     if (Math.abs(clamped - this.lastProgress) < 0.0005) return;
     this.lastProgress = clamped;
-    this.drawProgress(clamped);
+    void this.drawProgress(clamped);
   }
 
-  private drawProgress(progress: number) {
-    const max = this.bitmaps.length - 1;
+  private clearBitmapCache() {
+    for (const bitmap of this.bitmapCache.values()) {
+      bitmap.close();
+    }
+    this.bitmapCache.clear();
+  }
+
+  private evictBitmapCache(keep: number[]) {
+    const keepSet = new Set(keep.filter((i) => i >= 0 && i < this.frameSizes.length));
+    for (const [index, bitmap] of this.bitmapCache) {
+      if (!keepSet.has(index)) {
+        bitmap.close();
+        this.bitmapCache.delete(index);
+      }
+    }
+  }
+
+  private prefetch(index: number) {
+    if (index < 0 || index >= this.frameSizes.length) return;
+    if (this.bitmapCache.has(index)) return;
+    void this.decodeFrame(index).catch(() => undefined);
+  }
+
+  private async decodeFrame(index: number): Promise<ImageBitmap> {
+    const cached = this.bitmapCache.get(index);
+    if (cached) return cached;
+
+    const offset = this.frameOffsets[index];
+    const size = this.frameSizes[index];
+    const slice = this.bytes.subarray(offset, offset + size);
+    const blob = new Blob([slice], { type: "image/jpeg" });
+
+    const bitmap = this.decodeWidth
+      ? await createImageBitmap(blob, {
+          resizeWidth: this.decodeWidth,
+          resizeQuality: "medium",
+        })
+      : await createImageBitmap(blob);
+
+    this.bitmapCache.set(index, bitmap);
+    return bitmap;
+  }
+
+  private async drawProgress(progress: number) {
+    const token = ++this.drawToken;
+    const max = this.frameSizes.length - 1;
     const exact = progress * max;
     const i0 = Math.floor(exact);
     const i1 = Math.min(max, i0 + 1);
     const t = exact - i0;
-    const a = this.bitmaps[i0];
-    const b = this.bitmaps[i1];
-    if (!a) return;
+
+    this.prefetch(i0 + 2);
+    this.prefetch(i0 - 1);
+
+    let frameA: ImageBitmap;
+    let frameB: ImageBitmap | null = null;
+    try {
+      frameA = await this.decodeFrame(i0);
+      if (t > 0.01) {
+        frameB = await this.decodeFrame(i1);
+      }
+    } catch {
+      return;
+    }
+
+    if (token !== this.drawToken) return;
+
+    this.evictBitmapCache([i0 - 1, i0, i1, i1 + 1]);
 
     const { width, height } = this.canvas;
     this.ctx.globalAlpha = 1;
-    this.ctx.drawImage(a, 0, 0, width, height);
-    if (b && t > 0.01) {
+    this.ctx.drawImage(frameA, 0, 0, width, height);
+    if (frameB && t > 0.01) {
       this.ctx.globalAlpha = t;
-      this.ctx.drawImage(b, 0, 0, width, height);
+      this.ctx.drawImage(frameB, 0, 0, width, height);
       this.ctx.globalAlpha = 1;
     }
   }
