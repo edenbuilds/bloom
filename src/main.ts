@@ -14,9 +14,9 @@ const cueRaise = document.querySelector<HTMLElement>("#cue-raise")!;
 const meterRaise = document.querySelector<HTMLElement>("#meter-raise")!;
 const bloomFill = document.querySelector<HTMLElement>("#bloom-fill")!;
 
-// Smoothing: hand signal eases in, bloom follows a touch slower for cinematic feel.
-const RAISE_SMOOTH = 7.5;
-const BLOOM_SMOOTH = 4.2;
+// Responsive smoothing: bloom follows the hand quickly but without jitter.
+const RAISE_SMOOTH = 14;
+const BLOOM_SMOOTH = 10;
 
 const player = new FramePlayer(canvas);
 const vision = new VisionEngine();
@@ -42,10 +42,6 @@ let statusText = "";
 
 function setScale(el: HTMLElement, value: number) {
   el.style.transform = `scaleX(${Math.min(1, Math.max(0, value))})`;
-}
-
-function easeOutCubic(t: number) {
-  return 1 - (1 - t) ** 3;
 }
 
 function guideFor(raise: number, handsSeen: number) {
@@ -78,18 +74,15 @@ function tick(ts: number) {
 
   const reading = vision.detect(camera);
 
-  // Exponential smoothing keeps jitter out of the bloom.
   const raiseAlpha = 1 - Math.exp(-RAISE_SMOOTH * dt);
   const bloomAlpha = 1 - Math.exp(-BLOOM_SMOOTH * dt);
   raiseSmooth += (reading.raise - raiseSmooth) * raiseAlpha;
-
-  const target = easeOutCubic(raiseSmooth);
-  bloom += (target - bloom) * bloomAlpha;
+  bloom += (raiseSmooth - bloom) * bloomAlpha;
 
   if (bloom >= 0.97) fullyOpened = true;
   if (bloom < 0.2) fullyOpened = false;
 
-  const active = reading.handsSeen > 0 && raiseSmooth > 0.18;
+  const active = reading.handsSeen > 0 && raiseSmooth > 0.12;
 
   player.setProgress(bloom);
   setScale(meterRaise, raiseSmooth);
@@ -137,8 +130,8 @@ async function start() {
       audio: false,
       video: {
         facingMode: "user",
-        width: { ideal: 320 },
-        height: { ideal: 240 },
+        width: { ideal: 640, min: 320 },
+        height: { ideal: 480, min: 240 },
         frameRate: { ideal: 30, max: 30 },
       },
     });
@@ -184,6 +177,7 @@ void (async () => {
   try {
     await player.drawPoster("/tulip/poster.jpg");
     await preloadFrames();
+    void vision.init().catch(() => undefined);
     startBtn.textContent = "Start";
     startBtn.disabled = false;
   } catch (err) {
