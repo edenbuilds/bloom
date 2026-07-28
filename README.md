@@ -12,6 +12,8 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-f4f4f0?style=for-the-badge&labelColor=0a0a0a" alt="MIT" /></a>
   <a href="docs/resources.md"><img src="https://img.shields.io/badge/sources-2026%20canon-8cff66?style=for-the-badge&labelColor=0a0a0a" alt="sources" /></a>
   <a href="#works-everywhere"><img src="https://img.shields.io/badge/Cursor%20%7C%20Claude%20%7C%20Codex%20%7C%20Copilot%20%7C%20Windsurf-black?style=for-the-badge&labelColor=0a0a0a" alt="hosts" /></a>
+  <a href="https://godmode-beta-three.vercel.app"><img src="https://img.shields.io/badge/site-live-c8ff00?style=for-the-badge&labelColor=0a0a0a" alt="site" /></a>
+  <a href="https://github.com/edenbuilds/bloom/releases/tag/godmode-v0.1.0"><img src="https://img.shields.io/badge/release-v0.1.0-f4f4f0?style=for-the-badge&labelColor=0a0a0a" alt="release" /></a>
 </p>
 
 <p align="center">
