@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="220" viewBox="0 0 900 220" role="img" aria-labelledby="title">
+  <title id="title">GODMODE agent loop</title>
+  <rect width="900" height="220" rx="18" fill="#0a0a0a"/>
+  <g font-family="ui-monospace, Menlo, monospace" font-size="15" fill="#f4f4f0">
+    <!-- boxes -->
+    <g id="b1">
+      <rect x="30" y="70" width="140" height="56" rx="8" fill="#141414" stroke="#c8ff00" stroke-width="2"/>
+      <text x="100" y="104" text-anchor="middle">PERCEIVE</text>
+    </g>
+    <g id="b2">
+      <rect x="220" y="70" width="140" height="56" rx="8" fill="#141414" stroke="#333" stroke-width="2"/>
+      <text x="290" y="104" text-anchor="middle">PLAN</text>
+    </g>
+    <g id="b3">
+      <rect x="410" y="70" width="140" height="56" rx="8" fill="#141414" stroke="#333" stroke-width="2"/>
+      <text x="480" y="104" text-anchor="middle">ACT</text>
+    </g>
+    <g id="b4">
+      <rect x="600" y="70" width="140" height="56" rx="8" fill="#141414" stroke="#333" stroke-width="2"/>
+      <text x="670" y="104" text-anchor="middle">VERIFY</text>
+    </g>
+    <!-- arrows -->
+    <path d="M170 98h50" stroke="#c8ff00" stroke-width="3" marker-end="url(#m)"/>
+    <path d="M360 98h50" stroke="#555" stroke-width="3"/>
+    <path d="M550 98h50" stroke="#555" stroke-width="3"/>
+    <path d="M740 98h40" stroke="#555" stroke-width="3"/>
+    <path d="M790 98v50H100v-20" stroke="#c8ff00" stroke-width="2" fill="none" stroke-dasharray="6 6">
+      <animate attributeName="stroke-dashoffset" values="0;-24" dur="1s" repeatCount="indefinite"/>
+    </path>
+    <text x="450" y="180" text-anchor="middle" fill="#8a8a82" font-size="13">external gates decide done  not vibes</text>
+  </g>
+  <!-- pulse highlight walking across stages -->
+  <rect x="30" y="70" width="140" height="56" rx="8" fill="none" stroke="#c8ff00" stroke-width="3" opacity="0.9">
+    <animate attributeName="x" values="30;220;410;600;30" dur="4s" repeatCount="indefinite"/>
+  </rect>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 160" role="img">
+  <rect width="512" height="160" fill="#0A0A0A"/>
+  <path d="M28 28h56v104H28z" fill="#C8FF00"/>
+  <path d="M28 28l104 104" stroke="#0A0A0A" stroke-width="10"/>
+  <text x="108" y="104" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="72" font-weight="800" letter-spacing="6" fill="#F4F4F0">GODMODE</text>
+  <text x="112" y="132" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14" letter-spacing="4" fill="#C8FF00">HARNESS · COUNCIL · SWARM</text>
+</svg>

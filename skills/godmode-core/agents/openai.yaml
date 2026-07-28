@@ -1,0 +1,4 @@
+interface:
+  display_name: "Godmode Core"
+  short_description: "Master GODMODE orchestration for coding and product tasks. Use when the user wants harne"
+  default_prompt: "Use $godmode-core for this task."

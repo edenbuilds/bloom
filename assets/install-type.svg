@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="80" viewBox="0 0 720 80">
+  <rect width="720" height="80" fill="#0a0a0a"/>
+  <text y="50" font-family="ui-monospace, Menlo, monospace" font-size="22" fill="#c8ff00">
+    <tspan x="24">$</tspan>
+    <tspan id="cmd" x="50" fill="#f4f4f0">./scripts/install.sh .</tspan>
+  </text>
+  <rect x="50" y="32" width="10" height="24" fill="#c8ff00">
+    <animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/>
+  </rect>
+  <!-- fake typewriter by revealing wider clip -->
+  <clipPath id="reveal">
+    <rect x="50" y="0" width="0" height="80">
+      <animate attributeName="width" values="0;420;420;0" keyTimes="0;0.45;0.8;1" dur="5s" repeatCount="indefinite"/>
+    </rect>
+  </clipPath>
+  <text y="50" font-family="ui-monospace, Menlo, monospace" font-size="22" fill="#f4f4f0" clip-path="url(#reveal)">
+    <tspan x="50">./scripts/install.sh .</tspan>
+  </text>
+</svg>

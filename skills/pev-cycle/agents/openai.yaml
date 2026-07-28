@@ -1,0 +1,4 @@
+interface:
+  display_name: "Pev Cycle"
+  short_description: "Plan-Execute-Verify cycle for feature work. Separates planning from execution and enforc"
+  default_prompt: "Use $pev-cycle for this task."

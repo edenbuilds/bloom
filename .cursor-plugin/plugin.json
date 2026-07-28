@@ -1,0 +1,23 @@
+{
+  "name": "godmode",
+  "version": "0.1.0",
+  "description": "The open harness for agents that ship. Council. Loop. Verify. Done.",
+  "author": {
+    "name": "edenbuilds",
+    "email": "omkar1sonawane@gmail.com"
+  },
+  "homepage": "https://github.com/edenbuilds/godmode",
+  "repository": "https://github.com/edenbuilds/godmode",
+  "license": "MIT",
+  "keywords": [
+    "harness",
+    "agents",
+    "swarm",
+    "council",
+    "loop",
+    "prompt-engineering",
+    "coding-agents",
+    "multi-agent"
+  ],
+  "logo": "assets/logo.svg"
+}
