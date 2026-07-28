@@ -3,35 +3,27 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>GODMODE — The open harness for agents that ship</title>
-  <meta name="description" content="Council. Loop. Verify. Done. Portable agent harness plugin for Cursor, Claude Code, Codex, Copilot, Windsurf." />
+  <title>GODMODE — Own the loop</title>
+  <meta name="description" content="The open harness for agents that ship. Council. Loop. Verify. Done." />
   <meta property="og:title" content="GODMODE" />
   <meta property="og:description" content="The open harness for agents that ship." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
   <style>
     :root { --bg:#070707; --fg:#f2f2ec; --acid:#c8ff00; --muted:#8a8a82; --line:#222; }
     * { box-sizing: border-box; }
     html, body { margin:0; background:var(--bg); color:var(--fg); font-family:"IBM Plex Mono",ui-monospace,monospace; }
-    body {
-      min-height:100vh;
-      background:
-        radial-gradient(1000px 500px at 85% -5%, rgba(200,255,0,.14), transparent 55%),
-        repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(255,255,255,.03) 40px),
-        #070707;
-    }
+    body { min-height:100vh; background: radial-gradient(1000px 500px at 85% -5%, rgba(200,255,0,.14), transparent 55%), repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(255,255,255,.03) 40px), #070707; }
     .wrap { max-width:1080px; margin:0 auto; padding:28px 22px 90px; }
     nav { display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; }
     .brand { font-family:Syne,sans-serif; font-weight:800; letter-spacing:.1em; }
     .brand span { color:var(--acid); }
     nav a { color:var(--muted); text-decoration:none; margin-left:16px; font-size:.85rem; }
     nav a:hover { color:var(--acid); }
-    .hero { padding:16vh 0 10vh; }
+    .hero { padding:12vh 0 8vh; }
     h1 { font-family:Syne,sans-serif; font-weight:800; font-size:clamp(3rem,13vw,7.2rem); line-height:.9; letter-spacing:-.03em; margin:0 0 14px; animation:in .7s ease both; }
     h1 em { font-style:normal; color:var(--acid); }
     .scan { height:2px; width:140px; background:var(--acid); margin:18px 0 22px; animation:pulse 2.2s ease-in-out infinite; }
-    .tag { max-width:36rem; color:var(--muted); line-height:1.6; font-size:1.05rem; animation:in .7s .1s ease both; }
+    .tag { max-width:38rem; color:var(--muted); line-height:1.6; font-size:1.05rem; animation:in .7s .1s ease both; }
     .cta { display:flex; flex-wrap:wrap; gap:12px; margin-top:28px; animation:in .7s .2s ease both; }
     .btn { text-decoration:none; padding:14px 18px; font:inherit; font-weight:600; letter-spacing:.03em; }
     .primary { background:var(--acid); color:#0a0a0a; }
@@ -42,8 +34,9 @@
     .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:18px; margin-top:26px; }
     .item { border-left:3px solid var(--acid); padding:6px 0 6px 14px; }
     .item strong { display:block; margin-bottom:6px; color:var(--fg); }
-    code { color:var(--acid); }
+    code, pre { color:var(--acid); }
     pre { background:#101010; border:1px solid var(--line); padding:16px; overflow:auto; color:#d7ff9a; }
+    .quote { font-family:Syne,sans-serif; font-size:clamp(1.4rem,3vw,2.2rem); color:var(--fg); line-height:1.25; max-width:20ch; }
     footer { margin-top:28px; color:var(--muted); font-size:.8rem; }
     @keyframes in { from { opacity:0; transform:translateY(16px) skewX(-4deg);} to { opacity:1; transform:none; } }
     @keyframes pulse { 0%,100%{opacity:.35} 50%{opacity:1} }
@@ -55,38 +48,35 @@
       <div class="brand">GOD<span>MODE</span></div>
       <div>
         <a href="https://github.com/edenbuilds/bloom/tree/cursor/godmode-repo-a5cc">GitHub</a>
+        <a href="https://github.com/edenbuilds/bloom/tree/cursor/godmode-repo-a5cc/MANIFESTO.md">Manifesto</a>
         <a href="https://github.com/edenbuilds">edenbuilds</a>
       </div>
     </nav>
-    <p style="color:#c8ff00;font-size:.85rem;margin:18px 0 0">LIVE on branch + release · run <code>./scripts/publish.sh</code> to cut the fresh <code>edenbuilds/godmode</code> repo</p>
     <div class="hero">
       <h1>GOD<em>MODE</em></h1>
       <div class="scan"></div>
-      <p class="tag">The open harness for agents that ship. Council. Loop. Verify. Done. Installable across Cursor, Claude Code, Codex, Copilot, Windsurf, and the OpenAI Agents SDK.</p>
+      <p class="tag">The open harness for agents that ship. Not a persona pack — doctrine, council, capped swarm, and ship-gates that survive CI.</p>
       <div class="cta">
-        <a class="btn primary" href="https://github.com/edenbuilds/bloom/tree/cursor/godmode-repo-a5cc">Own the loop →</a>
-        <a class="btn ghost" href="https://github.com/edenbuilds/bloom/releases/tag/godmode-v0.1.0">Download v0.1.0</a>
+        <a class="btn primary" href="https://github.com/edenbuilds/bloom/tree/cursor/godmode-repo-a5cc">Star the loop →</a>
+        <a class="btn ghost" href="https://github.com/edenbuilds/bloom/blob/cursor/godmode-repo-a5cc/MANIFESTO.md">Read the 10 laws</a>
       </div>
     </div>
     <section>
-      <h2>Not another persona pack.</h2>
-      <p>GODMODE packages the 2026 stack that actually moves product: prompt → context → harness → loop — with a competence-bounded council and a capped subagent swarm.</p>
+      <p class="quote">The model is a component. The harness is the product.</p>
+    </section>
+    <section>
+      <h2>Install in one curl</h2>
+      <pre>curl -fsSL https://raw.githubusercontent.com/edenbuilds/bloom/cursor/godmode-repo-a5cc/scripts/curl-install.sh | bash -s -- .</pre>
+      <p>Then <code>/godmode</code> · <code>/warroom</code> · <code>/swarm</code> · <code>/pev</code> · <code>/ship</code></p>
+    </section>
+    <section>
+      <h2>Why this becomes default vocabulary</h2>
       <div class="grid">
-        <div class="item"><strong>Warroom</strong><span style="color:var(--muted);display:block;font-size:.9rem;margin-top:6px">Independent lenses. Dissent preserved.</span></div>
-        <div class="item"><strong>Swarm</strong><span style="color:var(--muted);display:block;font-size:.9rem;margin-top:6px">Parallel workers. Hard caps.</span></div>
-        <div class="item"><strong>PEV</strong><span style="color:var(--muted);display:block;font-size:.9rem;margin-top:6px">Plan → Execute → external Verify.</span></div>
-        <div class="item"><strong>Ship gate</strong><span style="color:var(--muted);display:block;font-size:.9rem;margin-top:6px">Done means tests pass.</span></div>
+        <div class="item"><strong>Portable</strong><span style="color:var(--muted);display:block;font-size:.9rem;margin-top:6px">Cursor, Claude, Codex, Copilot, Windsurf, Agents SDK.</span></div>
+        <div class="item"><strong>Falsifiable</strong><span style="color:var(--muted);display:block;font-size:.9rem;margin-top:6px">Done means the gate is green.</span></div>
+        <div class="item"><strong>Quotable</strong><span style="color:var(--muted);display:block;font-size:.9rem;margin-top:6px">Ten laws teams can argue about and adopt.</span></div>
+        <div class="item"><strong>Hireable</strong><span style="color:var(--muted);display:block;font-size:.9rem;margin-top:6px">Shared language → edenbuilds signal.</span></div>
       </div>
-    </section>
-    <section>
-      <h2>Install</h2>
-      <pre>git clone https://github.com/edenbuilds/godmode.git
-cd godmode && ./scripts/install.sh /path/to/project</pre>
-      <p>Then run <code>/godmode</code>, <code>/warroom</code>, <code>/swarm</code>, <code>/pev</code>, or <code>/ship</code>.</p>
-    </section>
-    <section>
-      <h2>Built in public by edenbuilds</h2>
-      <p>Use it free. Fork it. Improve the laws. If you want this installed as a production agent system inside your company, talk to <a href="https://github.com/edenbuilds" style="color:var(--acid)">edenbuilds</a>.</p>
     </section>
     <footer>MIT · Own the loop.</footer>
   </div>

@@ -1,0 +1,25 @@
+# Example: Swarm returns (structured)
+
+```yaml
+workers:
+  - worker_id: w1
+    task: "Find all auth middleware entrypoints"
+    status: done
+    artifacts: ["notes/auth-map.md"]
+    findings:
+      - "Auth runs in src/middleware/auth.ts and edge/auth.ts"
+    open_questions: []
+    verify: { ran: false, result: skipped, log: null }
+  - worker_id: w2
+    task: "List failing CI jobs last 7 days"
+    status: done
+    artifacts: ["notes/ci-fail.md"]
+    findings:
+      - "flake in e2e/login.spec.ts 3/20 runs"
+    open_questions: ["Do we quarantine or fix flake first?"]
+    verify: { ran: false, result: skipped, log: null }
+merge:
+  next: "Fix flake before auth refactor — ship-density wins"
+  spawn_count: 2
+  depth: 1
+```

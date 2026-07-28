@@ -1,0 +1,33 @@
+name: Harness failure report
+description: A real agent failure GODMODE should prevent or catch
+title: "fail: "
+labels: ["failure-mode", "good first issue"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What the agent did
+      description: Transcript snippet or steps
+    validations:
+      required: true
+  - type: textarea
+    id: gate
+    attributes:
+      label: What the gate should have been
+    validations:
+      required: true
+  - type: checkboxes
+    id: law
+    attributes:
+      label: Which law broke
+      options:
+        - label: Code owns control flow
+        - label: External verification
+        - label: Surgical swarm
+        - label: Council without cosplay
+        - label: Stop conditions
+        - label: Scope discipline
+  - type: textarea
+    id: fix
+    attributes:
+      label: Minimal fix proposal

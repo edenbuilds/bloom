@@ -3,177 +3,142 @@
 </p>
 
 <p align="center">
-  <strong>Council. Loop. Verify. Done.</strong><br/>
-  Portable harness engineering for coding agents — across every major IDE and model.
+  <strong>The open harness for agents that ship.</strong><br/>
+  <em>Council. Loop. Verify. Done.</em>
 </p>
 
 <p align="center">
-  <a href="#install"><img src="https://img.shields.io/badge/install-30%20seconds-c8ff00?style=for-the-badge&labelColor=0a0a0a" alt="install" /></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-f4f4f0?style=for-the-badge&labelColor=0a0a0a" alt="MIT" /></a>
-  <a href="docs/resources.md"><img src="https://img.shields.io/badge/sources-2026%20canon-8cff66?style=for-the-badge&labelColor=0a0a0a" alt="sources" /></a>
-  <a href="#works-everywhere"><img src="https://img.shields.io/badge/Cursor%20%7C%20Claude%20%7C%20Codex%20%7C%20Copilot%20%7C%20Windsurf-black?style=for-the-badge&labelColor=0a0a0a" alt="hosts" /></a>
+  <a href="#install"><img src="https://img.shields.io/badge/install-one%20curl-c8ff00?style=for-the-badge&labelColor=0a0a0a" alt="install" /></a>
+  <a href="MANIFESTO.md"><img src="https://img.shields.io/badge/manifesto-10%20laws-f4f4f0?style=for-the-badge&labelColor=0a0a0a" alt="manifesto" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-8cff66?style=for-the-badge&labelColor=0a0a0a" alt="MIT" /></a>
   <a href="https://godmode-beta-three.vercel.app"><img src="https://img.shields.io/badge/site-live-c8ff00?style=for-the-badge&labelColor=0a0a0a" alt="site" /></a>
-  <a href="https://github.com/edenbuilds/bloom/releases/tag/godmode-v0.1.0"><img src="https://img.shields.io/badge/release-v0.1.0-f4f4f0?style=for-the-badge&labelColor=0a0a0a" alt="release" /></a>
 </p>
 
 <p align="center">
-  <img src="assets/loop.svg" alt="Perceive → Plan → Act → Verify loop" width="900" />
+  <a href="#why-teams-star-this">Why star</a> ·
+  <a href="#install">Install</a> ·
+  <a href="MANIFESTO.md">Manifesto</a> ·
+  <a href="examples/">Examples</a> ·
+  <a href="docs/resources.md">Sources</a> ·
+  <a href="ROADMAP.md">Roadmap</a>
 </p>
 
 ---
 
-## Why GODMODE exists
+### 3-second pitch
 
-Most “agent” demos die in the gap between a clever prompt and a system that ships.
+> Your coding agent doesn’t need a better pep talk.  
+> It needs a **harness**: stop conditions, ship-gates, capped swarm, and a council that doesn’t cosplay.
 
-**GODMODE** is the missing layer: an open, installable **harness kit** — doctrine, council, capped swarm, Plan-Execute-Verify loops, and external ship-gates — packaged as a real plugin for the tools people already use.
+<p align="center">
+  <img src="assets/compare.svg" alt="Without a harness vs with GODMODE" width="100%" />
+</p>
 
-Built by [edenbuilds](https://github.com/edenbuilds) so teams can stop reinventing agent folklore, and so founders can hire people who already speak this language.
-
-> The model is a component. **The harness is the product.**
+<p align="center">
+  <img src="assets/loop.svg" alt="Perceive → Plan → Act → Verify" width="900" />
+</p>
 
 ---
 
-## What you get
+## Why teams star this
 
-| Surface | What it is |
+| If you… | GODMODE gives you… |
 |---|---|
-| **Doctrine** | Prompt → Context → Harness → Loop, compressed into laws that hold under pressure |
-| **Warroom council** | Independent methodological lenses, then synthesis **with dissent preserved** |
-| **Subagent swarm** | Parallel workers with spawn/depth caps, lineage, structured returns |
-| **PEV + ship-gate** | Plan → Execute → **external** verify (tests/lint/types) until green |
-| **Opus 5 patterns** | Narration diet, scope lock, no verify-theater, thinking-cost hygiene |
-| **Adapters** | Cursor · Claude Code · Codex · Copilot · Windsurf · OpenAI Agents SDK |
+| Paste the same “be careful” prompt into 4 IDEs | **One kit** → Cursor, Claude, Codex, Copilot, Windsurf, Agents SDK |
+| Watch agents claim “done” while CI is red | **Ship-gate** — external verify is the definition of done |
+| Spawn 12 subagents that thrash | **Swarm law** — caps, lineage, structured returns |
+| Run celebrity-impersonation “councils” | **Warroom** — method lenses, dissent preserved, you decide |
+| Reinvent harness folklore every sprint | **Doctrine + skills** the industry can share |
 
-<p align="center">
-  <img src="assets/install-type.svg" alt="Install command animation" width="720" />
-</p>
+Built by [edenbuilds](https://github.com/edenbuilds) — open commons for builders, signal for teams hiring people who already speak harness.
+
+> **The model is a component. The harness is the product.**  
+> — [MANIFESTO.md](MANIFESTO.md)
 
 ---
 
 ## Install
 
-### 30-second path (any repo)
+### One curl (any project)
 
 ```bash
-git clone https://github.com/edenbuilds/godmode.git
-cd godmode
-./scripts/install.sh /path/to/your/project
+curl -fsSL https://raw.githubusercontent.com/edenbuilds/bloom/cursor/godmode-repo-a5cc/scripts/curl-install.sh | bash -s -- .
 ```
 
-### Cursor
-Add this repo as a local plugin (**Customize → Plugins**) — manifest at `.cursor-plugin/plugin.json`.
+### From clone
 
-### Claude Code
 ```bash
-claude --plugin-dir /path/to/godmode
+git clone --branch cursor/godmode-repo-a5cc --depth 1 https://github.com/edenbuilds/bloom.git godmode
+cd godmode && ./scripts/install.sh /path/to/your/project
 ```
 
-### Codex / AGENTS.md hosts
-Skills auto-load from `skills/*/SKILL.md`. Root `AGENTS.md` is the always-on surface.
+### Host plugins
 
-Then in chat:
+| Host | Path |
+|---|---|
+| **Cursor** | Customize → Plugins → this directory (`.cursor-plugin/`) |
+| **Claude Code** | `claude --plugin-dir /path/to/godmode` |
+| **Codex** | skills via `.agents/` + `AGENTS.md` |
+
+Then:
 
 ```text
-/godmode     full harness mode
-/warroom     council a consequential decision
+/godmode     enter harness mode
+/warroom     council a consequential call
 /swarm       capped parallel workers
 /pev         plan → execute → verify
-/ship        run external ship-gate
+/ship        run the external gate
 ```
+
+<p align="center">
+  <img src="assets/install-type.svg" alt="Install animation" width="720" />
+</p>
 
 ---
 
-## Architecture
+## Proof, not vibes
+
+Real shapes of work (copy into your team playbook):
+
+- [`examples/warroom-decision.md`](examples/warroom-decision.md) — independent lenses → synthesis
+- [`examples/pev-run.md`](examples/pev-run.md) — red→green via ship-gate
+- [`examples/swarm-returns.yaml`](examples/swarm-returns.yaml) — structured worker merges
 
 ```text
-User
- └─ OVERMIND
-      ├─ WARROOM   independent lenses → synthesis artifact
-      ├─ PEV LOOP  plan.md → patches → verify command
-      ├─ SWARM     workers[1..K]  K≤3  depth≤2   (defaults)
-      └─ SHIP GATE tests · lint · types · diff budget
+User goal
+  └─ OVERMIND
+       ├─ WARROOM   lenses → dissent preserved
+       ├─ PEV       plan → patch → verify command
+       ├─ SWARM     K≤3, depth≤2 (defaults)
+       └─ SHIP GATE tests · lint · types
 ```
 
-```mermaid
-flowchart LR
-  U[User goal] --> O[Overmind]
-  O -->|consequential| W[Warroom council]
-  O -->|feature work| P[PEV loop]
-  O -->|wide parallel| S[Swarm captain]
-  P --> G[Ship gate]
-  S --> G
-  W --> D[User decision]
-  G -->|red| P
-  G -->|green| Done[Outcome-first report]
-```
+---
 
-Details: [`docs/doctrine.md`](docs/doctrine.md) · [`docs/architecture.md`](docs/architecture.md) · [`docs/council.md`](docs/council.md)
+## The 10 laws (compressed)
+
+1. Model ≠ product  
+2. English ≠ control plane  
+3. Done = external predicate  
+4. Swarm is a scalpel  
+5. Council without cosplay  
+6. Portability = sovereignty  
+7. Delete folklore  
+8. Make failure cheap  
+9. Teach the vocabulary  
+10. **Own the loop**
+
+Full text: [`MANIFESTO.md`](MANIFESTO.md) · Deep doctrine: [`docs/doctrine.md`](docs/doctrine.md) · 2026 sources: [`docs/resources.md`](docs/resources.md)
 
 ---
 
-## Agents (lenses, not cosplay)
+## What’s inside
 
-These are **methods**. They never impersonate celebrities and never claim endorsement.
+**8 agents** — `overmind` · `first-principles` · `ship-density` · `scale-product` · `verifier` · `swarm-captain` · `context-surgeon` · `harness-smith`  
 
-| Agent | Job |
-|---|---|
-| `overmind` | Owns the loop, caps, and stop conditions |
-| `first-principles` | Strip folklore · smallest true loop |
-| `ship-density` | Max shipped surface area per unit risk |
-| `scale-product` | Product clarity · compounding leverage |
-| `verifier` | Adversarial external checks |
-| `swarm-captain` | Spawn / steer / kill with lineage |
-| `context-surgeon` | Compaction · handoffs · cache hygiene |
-| `harness-smith` | Tools · permissions · hooks · budgets |
+**10 skills** — `godmode-core` · `warroom-council` · `harness-design` · `agent-loop` · `subagent-swarm` · `pev-cycle` · `context-compact` · `opus-prompting` · `ship-gate` · `writer-verifier`
 
----
-
-## Skills
-
-`godmode-core` · `warroom-council` · `harness-design` · `agent-loop` · `subagent-swarm` · `pev-cycle` · `context-compact` · `opus-prompting` · `ship-gate` · `writer-verifier`
-
----
-
-## Works everywhere
-
-| Host | How |
-|---|---|
-| **Cursor** | `.cursor-plugin/` + rules/skills/agents/commands/hooks |
-| **Claude Code** | `.claude-plugin/` + Agent Skills standard |
-| **OpenAI Codex** | `.codex-plugin/` + `.agents/` + `agents/openai.yaml` sidecars |
-| **Copilot / Windsurf** | `AGENTS.md` + copied skills — see `adapters/` |
-| **OpenAI Agents SDK** | Map Overmind → manager, specialists → `as_tool()`, gates in code |
-
----
-
-## The laws (read these)
-
-1. **Code owns control flow.** The LLM reasons inside nodes; it does not invent the loop.
-2. **Verify outside the model.** Done := tests/lint/types green — not “are you sure?”
-3. **Delegate surgically.** Swarm only for independent, sizeable, parallel work.
-4. **Council before consequential forks.** Independent analyses first; dissent preserved.
-5. **Stop conditions beat vibes.** Max turns · no-progress · escalation · done-when-gates-pass.
-6. **Finish the asked task.** Challenge in one sentence if needed — never silently widen.
-
-Drop-in prompt snippets: [`references/prompt-snippets.md`](references/prompt-snippets.md)  
-Curated 2026 sources (Opus 5, harness papers, orchestration guides): [`docs/resources.md`](docs/resources.md)
-
----
-
-## Positioning
-
-**For builders** — stop pasting vibes. Install a harness.
-
-**For teams** — one shared doctrine across Cursor, Claude, Codex, and your SDK.
-
-**For the ecosystem** — open MIT commons. Fork it. Improve the laws. File issues.
-
-**For companies who want this installed** — [edenbuilds](https://github.com/edenbuilds) ships agent systems, eval harnesses, and productized AI workflows. GODMODE is the public spine.
-
----
-
-## Validate
+**Rules / commands / hooks / adapters** — production-shaped, not slideware.
 
 ```bash
 ./scripts/validate.sh
@@ -181,10 +146,15 @@ Curated 2026 sources (Opus 5, harness papers, orchestration guides): [`docs/reso
 
 ---
 
-## Contributing
+## Star this if
 
-See [`CONTRIBUTING.md`](CONTRIBUTING.md). Small, sharp PRs > manifesto dumps.  
-Issues that include a failing gate log get answered first.
+- You’re tired of agent demos that can’t survive CI  
+- You want one vocabulary across your company’s IDEs  
+- You believe harness engineering is the real 2026 skill  
+
+Fork it. File a [failure-mode issue](.github/ISSUE_TEMPLATE/failure-mode.yml). Improve a law.  
+
+Need this installed as a production system? → [edenbuilds](https://github.com/edenbuilds)
 
 ---
 
@@ -193,7 +163,7 @@ Issues that include a failing gate log get answered first.
 MIT © [edenbuilds](https://github.com/edenbuilds)
 
 <p align="center">
-  <img src="assets/icon.svg" width="64" alt="GODMODE icon" />
+  <img src="assets/icon.svg" width="72" alt="GODMODE" />
   <br/>
-  <sub>Own the loop.</sub>
+  <sub><strong>Own the loop.</strong></sub>
 </p>

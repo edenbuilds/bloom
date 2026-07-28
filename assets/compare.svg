@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="420" viewBox="0 0 1100 420" role="img" aria-labelledby="title">
+  <title id="title">Without GODMODE vs with GODMODE</title>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a0a0a"/><stop offset="100%" stop-color="#12160a"/>
+    </linearGradient>
+  </defs>
+  <rect width="1100" height="420" rx="20" fill="url(#g)"/>
+  <!-- left: chaos -->
+  <rect x="36" y="36" width="500" height="348" rx="16" fill="#141414" stroke="#333"/>
+  <text x="60" y="78" font-family="ui-monospace,Menlo,monospace" font-size="18" fill="#888">WITHOUT A HARNESS</text>
+  <g font-family="ui-monospace,Menlo,monospace" font-size="15" fill="#c44">
+    <text x="60" y="130"> vibes-based done</text>
+    <text x="60" y="165"> 7 agents rewriting each other</text>
+    <text x="60" y="200"> context window landfill</text>
+    <text x="60" y="235"> celebrity cosplay councils</text>
+    <text x="60" y="270"> prompt pasted into 4 IDEs</text>
+    <text x="60" y="305"> ship theater, no tests</text>
+  </g>
+  <rect x="60" y="330" width="220" height="10" fill="#2a1515">
+    <animate attributeName="width" values="40;220;90;220" dur="3.5s" repeatCount="indefinite"/>
+  </rect>
+  <!-- right: godmode -->
+  <rect x="564" y="36" width="500" height="348" rx="16" fill="#10180a" stroke="#c8ff00" stroke-width="2"/>
+  <text x="588" y="78" font-family="ui-monospace,Menlo,monospace" font-size="18" fill="#c8ff00">WITH GODMODE</text>
+  <g font-family="ui-monospace,Menlo,monospace" font-size="15" fill="#d7ff9a">
+    <text x="588" y="130"> external ship-gate decides done</text>
+    <text x="588" y="165"> capped swarm, structured returns</text>
+    <text x="588" y="200"> file-backed state + compaction</text>
+    <text x="588" y="235"> method lenses, dissent preserved</text>
+    <text x="588" y="270"> one kit ’ every IDE / model</text>
+    <text x="588" y="305"> PEV until tests are green</text>
+  </g>
+  <circle cx="1000" cy="350" r="8" fill="#c8ff00">
+    <animate attributeName="opacity" values="1;0.2;1" dur="1.2s" repeatCount="indefinite"/>
+  </circle>
+  <text x="820" y="355" font-family="ui-monospace,Menlo,monospace" font-size="13" fill="#c8ff00">LOOP LOCKED</text>
+</svg>
