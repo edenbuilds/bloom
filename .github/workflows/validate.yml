@@ -9,3 +9,5 @@ jobs:
       - uses: actions/checkout@v4
       - name: Validate plugin structure
         run: ./scripts/validate.sh
+      - name: Run fixture evals
+        run: ./evals/run.sh

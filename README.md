@@ -19,9 +19,14 @@
   <a href="#install">Install</a> ·
   <a href="MANIFESTO.md">Manifesto</a> ·
   <a href="examples/">Examples</a> ·
-  <a href="docs/resources.md">Sources</a> ·
+  <a href="docs/LANDSCAPE.md">Landscape</a> ·
+  <a href="docs/COMPARISON.md">Compare</a> ·
+  <a href="docs/SCOPE.md">Scope</a> ·
   <a href="ROADMAP.md">Roadmap</a>
 </p>
+
+> **Status:** product-complete on branch — **not yet an individual GitHub repo.**  
+> Cut it with `./scripts/publish.sh` (see [`docs/LANDSCAPE.md`](docs/LANDSCAPE.md)).
 
 ---
 
@@ -138,11 +143,14 @@ Full text: [`MANIFESTO.md`](MANIFESTO.md) · Deep doctrine: [`docs/doctrine.md`]
 
 **10 skills** — `godmode-core` · `warroom-council` · `harness-design` · `agent-loop` · `subagent-swarm` · `pev-cycle` · `context-compact` · `opus-prompting` · `ship-gate` · `writer-verifier`
 
-**Rules / commands / hooks / adapters** — production-shaped, not slideware.
+**Rules / commands / hooks / adapters** — Cursor · Claude · Codex · Copilot · Windsurf · OpenCode · Gemini · Agents SDK.
 
 ```bash
 ./scripts/validate.sh
+./evals/run.sh
 ```
+
+**Wedge vs the field:** we don’t try to out-catalog [wshobson/agents](https://github.com/wshobson/agents) or out-star [ECC](https://github.com/affaan-m/ECC). We own **verification-first doctrine** — see [`docs/COMPARISON.md`](docs/COMPARISON.md) + [`docs/LANDSCAPE.md`](docs/LANDSCAPE.md).
 
 ---
 

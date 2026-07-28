@@ -33,6 +33,21 @@ Living bibliography behind the plugin. Bias: agent harnesses, loops, multi-agent
 - [Cursor plugins reference](https://cursor.com/docs/reference/plugins) — rules, skills, agents, commands, hooks
 - [Claude Code plugins](https://code.claude.com/docs/en/plugins) — `.claude-plugin/plugin.json` layout
 
+## Trending GitHub repos (benchmark set)
+
+| Repo | Why it matters |
+|---|---|
+| [affaan-m/ECC](https://github.com/affaan-m/ECC) | Mega harness OS — gravity we don’t chase head-on |
+| [wshobson/agents](https://github.com/wshobson/agents) | Multi-harness marketplace pattern + adapter matrix |
+| [shareAI-lab/learn-claude-code](https://github.com/shareAI-lab/learn-claude-code) | Education / nano-harness narrative |
+| [code-yeongyu/oh-my-openagent](https://github.com/code-yeongyu/oh-my-openagent) | Power-user coding runtime |
+| [langchain-ai/deepagents](https://github.com/langchain-ai/deepagents) | Batteries-included SDK harness |
+| [hoangnb24/repository-harness](https://github.com/hoangnb24/repository-harness) | Repo-as-system-of-record cousin |
+| [agentsmd/agents.md](https://github.com/agentsmd/agents.md) | AGENTS.md standard |
+| [ai-boost/awesome-harness-engineering](https://github.com/ai-boost/awesome-harness-engineering) | Map we must be listed on |
+
+Full analysis: [`LANDSCAPE.md`](LANDSCAPE.md) · [`COMPARISON.md`](COMPARISON.md) · [`SCOPE.md`](SCOPE.md)
+
 ## How GODMODE maps them
 
 | Resource idea | GODMODE surface |
@@ -44,3 +59,4 @@ Living bibliography behind the plugin. Bias: agent harnesses, loops, multi-agent
 | Council / independent lenses | `skills/warroom-council`, `/warroom` |
 | Handoffs vs tools | `docs/architecture.md`, `adapters/openai-agents-sdk.md` |
 | AGENTS.md + SKILL.md | root `AGENTS.md`, `skills/*/SKILL.md` |
+| Multi-harness matrix | `docs/harnesses.md`, `adapters/*` |

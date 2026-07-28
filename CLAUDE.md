@@ -2,7 +2,6 @@
 
 # Claude-specific notes
 
-- Prefer Skills in `skills/` over duplicating long prompts in CLAUDE.md.
-- For Opus 5-class models: remove legacy "always verify" / "double-check" scaffolding; constrain scope instead. See `skills/opus-prompting/SKILL.md`.
-- Keep thinking enabled when possible; control cost with effort, not by disabling thinking.
-- Subagent spawn: large independent tracks only; never for self-verification.
+- Opus 5: see `skills/opus-prompting` — narration diet, scope lock, no verify-theater, capped spawn.
+- Prefer thinking on + lower effort over thinking disabled.
+- Detail maps: `docs/harnesses.md`, `docs/LANDSCAPE.md`.
