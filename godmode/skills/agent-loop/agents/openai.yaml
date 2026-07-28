@@ -1,0 +1,4 @@
+interface:
+  display_name: "Agent Loop"
+  short_description: "Run a disciplined think/act/observe/verify agent loop with hard stop conditions. Use for"
+  default_prompt: "Use $agent-loop for this task."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Writer Verifier"
+  short_description: "Separate authoring from checking. Use writer-verifier pattern for high-stakes diffs and "
+  default_prompt: "Use $writer-verifier for this task."
