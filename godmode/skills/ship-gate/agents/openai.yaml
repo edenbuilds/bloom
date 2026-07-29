@@ -1,4 +1,0 @@
-interface:
-  display_name: "Ship Gate"
-  short_description: "Run or define external ship gates (test/lint/type/build) before declaring done. Use at t"
-  default_prompt: "Use $ship-gate for this task."

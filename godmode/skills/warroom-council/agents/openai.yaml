@@ -1,4 +1,0 @@
-interface:
-  display_name: "Warroom Council"
-  short_description: "Run independent methodological lenses then synthesize agreement and dissent. Use for con"
-  default_prompt: "Use $warroom-council for this task."

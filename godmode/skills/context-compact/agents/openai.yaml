@@ -1,4 +1,0 @@
-interface:
-  display_name: "Context Compact"
-  short_description: "Compact long agent context using staged summarization and file-backed handoffs. Use when"
-  default_prompt: "Use $context-compact for this task."
