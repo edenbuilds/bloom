@@ -1,4 +1,0 @@
-interface:
-  display_name: "Subagent Swarm"
-  short_description: "Spawn and manage a capped subagent swarm for parallel independent work with structured r"
-  default_prompt: "Use $subagent-swarm for this task."

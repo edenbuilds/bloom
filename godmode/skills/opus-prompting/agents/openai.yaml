@@ -1,4 +1,0 @@
-interface:
-  display_name: "Opus Prompting"
-  short_description: "Apply Claude Opus 5 agentic prompting patterns: narration diet, scope control, subagent "
-  default_prompt: "Use $opus-prompting for this task."
