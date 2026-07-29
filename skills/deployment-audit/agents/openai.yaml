@@ -1,0 +1,4 @@
+interface:
+  display_name: "Deployment Audit"
+  short_description: "Audit deploy readiness — build, env, hosting, CI, rollback, observability, secrets."
+  default_prompt: "Use $deployment-audit for this task."

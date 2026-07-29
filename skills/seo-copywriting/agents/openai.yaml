@@ -1,0 +1,4 @@
+interface:
+  display_name: "SEO / Copywriting"
+  short_description: "SEO-aware product and landing copy — intent, titles, meta, headings, scannability."
+  default_prompt: "Use $seo-copywriting for this task."

@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>agentloop — your autonomous harness, always shipping</title>
+  <meta name="description" content="Define the mission once. agentloop plans, codes, verifies, and ships — with council, capped swarm, and craft gates that kill AI slop." />
+  <meta name="color-scheme" content="dark light" />
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <div class="shell top-inner">
+      <a class="brand" href="#top">
+        <img src="./assets/mark.svg" width="28" height="28" alt="" />
+        <span>agentloop</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#craft">Craft</a>
+        <a href="#how">How it works</a>
+        <a href="#install">Install</a>
+        <a href="https://github.com/edenbuilds/agentloop" rel="noopener">GitHub</a>
+      </nav>
+      <div class="top-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch to light mode">◐</button>
+        <a class="btn btn-primary btn-sm" href="#install">Get started</a>
+        <button type="button" class="icon-btn nav-burger" id="nav-burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">☰</button>
+      </div>
+    </div>
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <a href="#features">Features</a>
+      <a href="#craft">Craft</a>
+      <a href="#how">How it works</a>
+      <a href="#install">Install</a>
+      <a href="https://github.com/edenbuilds/agentloop" rel="noopener">GitHub</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="shell hero-grid">
+        <div class="hero-copy">
+          <p class="pill">Autonomous harness plugin</p>
+          <h1>Your autonomous loop, always shipping.</h1>
+          <p class="lede">
+            Define the mission once. agentloop reads the codebase, runs the loop,
+            verifies outside the model, and opens the door to a clean ship —
+            with craft gates that refuse AI slop.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#install">Get started</a>
+            <a class="btn btn-ghost" href="../docs/doctrine.md">Read the doctrine</a>
+          </div>
+          <p class="trust-line">Trusted by agents building on Cursor, Claude Code, Codex, Copilot &amp; Windsurf</p>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="term term-hero">
+            <div class="term-bar"><span></span><span></span><span></span><code>$ agentloop run</code></div>
+            <div class="term-body">
+              <div class="term-line muted">&gt; mission: “refactor auth module”</div>
+              <div class="term-line">&gt; Planning…</div>
+              <div class="term-line">&gt; Writing <em>jwt.ts</em></div>
+              <div class="term-line">&gt; Running tests</div>
+              <div class="progress"><i style="--p:80%"></i></div>
+              <div class="term-line ok">✓ ship-gate passed · step 4 of 6</div>
+              <div class="term-line accent">_</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="section" id="features">
+      <div class="shell">
+        <p class="section-kicker">[ FEATURES ]</p>
+        <h2 class="section-title">Ship faster. Think clearer.<br />agentloop handles the rest.</h2>
+
+        <article class="feat">
+          <div class="feat-copy">
+            <span class="feat-num">0.1</span>
+            <h3>Autonomous execution</h3>
+            <p class="feat-lead">Mission-driven, not prompt-driven</p>
+            <p>Give agentloop a task in plain English. It plans, codes, verifies, and iterates — start to finish — without narration theater.</p>
+            <ul>
+              <li>PEV loop with hard stop conditions</li>
+              <li>External tests / lint / types define done</li>
+              <li>Outcome-first reporting</li>
+            </ul>
+          </div>
+          <div class="feat-visual">
+            <div class="term">
+              <div class="term-bar"><span></span><span></span><span></span><code>$ agentloop run</code></div>
+              <div class="term-body">
+                <div class="term-line">"refactor auth module"</div>
+                <div class="term-line muted">&gt; Planning…</div>
+                <div class="term-line">&gt; Writing jwt.ts</div>
+                <div class="chip">step 4 of 6 · 80%</div>
+                <div class="term-line">&gt; Running tests_</div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="feat reverse">
+          <div class="feat-copy">
+            <span class="feat-num">0.2</span>
+            <h3>Full-stack aware</h3>
+            <p class="feat-lead">Frontend, backend, infra, tests</p>
+            <p>Navigates dependencies and edge cases. Context stays compacted; the harness owns control flow.</p>
+            <ul>
+              <li>Codebase-scoped briefs</li>
+              <li>Context surgeon for long sessions</li>
+              <li>Least-privilege tool use</li>
+            </ul>
+          </div>
+          <div class="feat-visual">
+            <div class="term">
+              <div class="term-bar"><span></span><span></span><span></span><code>src/</code></div>
+              <div class="term-body tree">
+                <div>├── auth/</div>
+                <div>│&nbsp;&nbsp;├── <em>jwt.ts</em> <span class="tag">reading</span></div>
+                <div>│&nbsp;&nbsp;└── session.ts</div>
+                <div>├── api/</div>
+                <div>│&nbsp;&nbsp;└── router.ts</div>
+                <div>└── middleware/</div>
+                <div class="muted foot">14 files scanned · 3 modified</div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="feat">
+          <div class="feat-copy">
+            <span class="feat-num">0.3</span>
+            <h3>Always in sync</h3>
+            <p class="feat-lead">PRs, commits, comments — in your tools</p>
+            <p>Works inside your existing agent surfaces. Every action is reviewable. Nothing “vibes merged.”</p>
+            <ul>
+              <li>Ship gate before “done”</li>
+              <li>Diff budget awareness</li>
+              <li>Council before consequential calls</li>
+            </ul>
+          </div>
+          <div class="feat-visual">
+            <div class="pr-card">
+              <div class="pr-top"><span class="branch">auth-refactor</span><span class="badge">Open</span></div>
+              <div class="pr-title">PR · harness pass</div>
+              <div class="pr-meta">12 files · +87 −23</div>
+              <div class="pr-row ok">CI passing · 12/12</div>
+              <div class="pr-row ok">No conflicts</div>
+              <div class="pr-row accent">Ready to merge</div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- USE CASES -->
+    <section class="section tint" id="use-cases">
+      <div class="shell">
+        <p class="section-kicker">[ USE CASES ]</p>
+        <h2 class="section-title">Every task a senior would dread.<br />agentloop ships it.</h2>
+        <div class="tabs" data-tabs>
+          <div class="tab-list" role="tablist">
+            <button type="button" role="tab" aria-selected="true" data-tab="bug">Fix a bug</button>
+            <button type="button" role="tab" aria-selected="false" data-tab="feature">Build a feature</button>
+            <button type="button" role="tab" aria-selected="false" data-tab="polish">Polish craft</button>
+            <button type="button" role="tab" aria-selected="false" data-tab="audit">Launch audit</button>
+          </div>
+          <div class="tab-panels">
+            <div class="tab-panel" data-panel="bug" role="tabpanel">
+              <h3>Find it. Kill it. Ship it.</h3>
+              <p>Describe the issue. agentloop locates the root cause, patches it, writes the regression test, and runs the ship gate — no back-and-forth theater.</p>
+              <ul>
+                <li>Root-cause pass across the relevant surface</li>
+                <li>Regression test included when the repo can run one</li>
+                <li>Clean summary ready to review</li>
+              </ul>
+            </div>
+            <div class="tab-panel" data-panel="feature" role="tabpanel" hidden>
+              <h3>Scope. Loop. Verify.</h3>
+              <p>Mission in, PEV out. Council for consequential forks. Swarm only when work is truly parallel.</p>
+              <ul>
+                <li>Smallest viable mode first</li>
+                <li>Hard stop conditions in writing</li>
+                <li>Quality compose over noisy workers</li>
+              </ul>
+            </div>
+            <div class="tab-panel" data-panel="polish" role="tabpanel" hidden>
+              <h3>No slop. Human voice. Real contrast.</h3>
+              <p><code>/polish</code> runs no-ai-slop → humanise → contrasting → SEO/copy → UI audit as one composed pass.</p>
+              <ul>
+                <li>Kills generic AI look and voice</li>
+                <li>Optional ponytail personality (off by default)</li>
+                <li>One excellent pass beats five shallow ones</li>
+              </ul>
+            </div>
+            <div class="tab-panel" data-panel="audit" role="tabpanel" hidden>
+              <h3>Go / no-go before you launch.</h3>
+              <p><code>/audit</code> merges UI/UX, deployment, and SEO/copy into one severity-ordered report.</p>
+              <ul>
+                <li>Blockers first, nits last</li>
+                <li>Smallest path to “go”</li>
+                <li>Single auditor — not an audit swarm</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CRAFT PACK -->
+    <section class="section" id="craft">
+      <div class="shell">
+        <p class="section-kicker">[ CRAFT PACK ]</p>
+        <h2 class="section-title">Combine skills. Prefer quality.</h2>
+        <p class="section-sub">Subagents when the work fans out. Craft composition when taste matters.</p>
+        <div class="craft-grid">
+          <article><h3>no ai slop</h3><p>Strip templated copy, purple glow kits, and interchangeable SaaS mush.</p></article>
+          <article><h3>humanise</h3><p>Concrete verbs. Honest tradeoffs. Microcopy that says what happens next.</p></article>
+          <article><h3>optional ponytail</h3><p>Personality dial — off by default. Point of view without costume.</p></article>
+          <article><h3>ui/ux audit</h3><p>Hierarchy, states, a11y, mobile. Findings with a fix order.</p></article>
+          <article><h3>deployment audit</h3><p>Build, env, CI, rollback, observability. Go / no-go with receipts.</p></article>
+          <article><h3>seo / copywriting</h3><p>Intent-led titles and headings without keyword stuffing.</p></article>
+          <article><h3>contrasting</h3><p>WCAG-minded visual contrast + steelman opposing views.</p></article>
+          <article class="span"><h3>quality compose</h3><p>Wire the craft pack into one strong pass. Swarm only for large independent tracks.</p></article>
+          <article class="span"><h3>finding unknowns</h3><p>Blindspot pass, interview, reference hunt, plan, notes, change quiz — clarify the territory before the loop spends tokens. Vendored from finding-unknowns-skills.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section tint" id="how">
+      <div class="shell">
+        <p class="section-kicker">[ HOW IT WORKS ]</p>
+        <h2 class="section-title">Three steps. Then get out of the way.</h2>
+        <div class="steps">
+          <article>
+            <span>1</span>
+            <h3>Define the mission</h3>
+            <p>Bug, feature, polish, or audit — plain English. No special ritual syntax.</p>
+          </article>
+          <article>
+            <span>2</span>
+            <h3>agentloop takes over</h3>
+            <p>Plans, executes, verifies externally, iterates until the gate passes.</p>
+          </article>
+          <article>
+            <span>3</span>
+            <h3>Review and ship</h3>
+            <p>You get a clean outcome summary. Review, approve, merge. That’s the job.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- BENEFITS -->
+    <section class="section" id="benefits">
+      <div class="shell">
+        <p class="section-kicker">[ BENEFITS ]</p>
+        <h2 class="section-title">Less overhead. More output.<br />No slop.</h2>
+        <div class="benefit-grid">
+          <article><h3>Hours recovered</h3><p>Stop doing work your harness can loop. Redirect attention to the decisions that matter.</p></article>
+          <article><h3>Quality bias</h3><p>Compose craft skills instead of spawning five mediocre workers.</p></article>
+          <article><h3>Full visibility</h3><p>Goals, plans, and verify logs in <code>.agentloop/</code>. You’re always in control.</p></article>
+          <article><h3>Tool-native</h3><p>Cursor, Claude Code, Codex, Copilot, Windsurf — same doctrine, local install.</p></article>
+          <article><h3>Council when it counts</h3><p>Independent lenses before consequential calls. Dissent preserved.</p></article>
+          <article><h3>Ship gate</h3><p>Done means tests/lint/types — not a self-assured paragraph.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- INSTALL -->
+    <section class="section tint" id="install">
+      <div class="shell install">
+        <div>
+          <p class="section-kicker">[ INSTALL ]</p>
+          <h2 class="section-title">Deploy your first loop.</h2>
+          <p class="section-sub">Clone the repo. Load the plugin. Slash into <code>/agentloop</code>, <code>/unknowns</code>, <code>/polish</code>, or <code>/audit</code>.</p>
+        </div>
+        <div class="install-cards">
+          <article>
+            <h3>Cursor</h3>
+            <p>Customize → Plugins → add this folder. Try <code>/agentloop</code>.</p>
+          </article>
+          <article>
+            <h3>Claude Code</h3>
+            <pre><code>claude --plugin-dir /path/to/agentloop</code></pre>
+          </article>
+          <article>
+            <h3>Any repo</h3>
+            <pre><code>./scripts/install.sh /path/to/project</code></pre>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="shell faq">
+        <p class="section-kicker">[ FAQ ]</p>
+        <h2 class="section-title">Before you deploy.</h2>
+        <details open>
+          <summary>What is agentloop for?</summary>
+          <p>A portable harness plugin for coding agents — council, capped swarm, PEV loops, ship gates, plus a craft pack that kills AI slop and audits UI/deploy/SEO.</p>
+        </details>
+        <details>
+          <summary>Do I need a new platform?</summary>
+          <p>No. It installs into the agent you already use. No new cloud, no lock-in runtime.</p>
+        </details>
+        <details>
+          <summary>Will it spawn a dozen agents for everything?</summary>
+          <p>No. Quality compose is the default for craft. Swarm only for large, independent, parallelizable tracks — with hard caps.</p>
+        </details>
+        <details>
+          <summary>What’s “optional ponytail”?</summary>
+          <p>A personality dial for voice. Off by default. On only when you ask — never celebrity cosplay.</p>
+        </details>
+        <details>
+          <summary>Is there a free plan?</summary>
+          <p>It’s open source (MIT). Clone it. Run it. Ship with it.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="final-cta">
+      <div class="shell final-inner">
+        <h2>Your backlog won’t clear itself.</h2>
+        <p>Give agentloop a mission. Get a verified outcome back.</p>
+        <a class="btn btn-primary btn-lg" href="https://github.com/edenbuilds/agentloop">Deploy your first agent</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <div class="brand">
+        <img src="./assets/mark.svg" width="24" height="24" alt="" />
+        <span>agentloop</span>
+      </div>
+      <div class="footer-links">
+        <a href="../docs/doctrine.md">Doctrine</a>
+        <a href="../README.md">README</a>
+        <a href="https://github.com/edenbuilds/agentloop" rel="noopener">GitHub</a>
+      </div>
+      <p class="fine">MIT · edenbuilds · Method lenses only — never celebrity cosplay.</p>
+    </div>
+  </footer>
+
+  <script src="./main.js"></script>
+</body>
+</html>

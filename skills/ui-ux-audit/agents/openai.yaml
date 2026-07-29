@@ -1,0 +1,4 @@
+interface:
+  display_name: "UI/UX Audit"
+  short_description: "Structured UI/UX audit of a screen or flow — hierarchy, clarity, states, a11y, mobile."
+  default_prompt: "Use $ui-ux-audit for this task."

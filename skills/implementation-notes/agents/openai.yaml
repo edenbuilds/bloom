@@ -1,0 +1,4 @@
+interface:
+  display_name: "Implementation Notes"
+  short_description: "Keep a running implementation-notes.md during a build, logging every deviation from the plan and every discovered edge case. Use whenever im"
+  default_prompt: "Use $implementation-notes for this task."

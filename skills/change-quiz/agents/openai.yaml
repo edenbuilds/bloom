@@ -1,0 +1,4 @@
+interface:
+  display_name: "Change Quiz"
+  short_description: "After a working session, produce a report on what changed plus a quiz the user must pass before merging. Use when the user asks "what did we"
+  default_prompt: "Use $change-quiz for this task."

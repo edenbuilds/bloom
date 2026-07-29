@@ -1,0 +1,4 @@
+interface:
+  display_name: "Pitch Packager"
+  short_description: "Package a finished piece of work (spec, prototype, implementation notes) into a single document that gets reviewers to understanding and app"
+  default_prompt: "Use $pitch-packager for this task."

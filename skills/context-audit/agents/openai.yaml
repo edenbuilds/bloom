@@ -1,0 +1,4 @@
+interface:
+  display_name: "Context Audit"
+  short_description: "Audit the instructions an agent already carries — CLAUDE.md, AGENTS.md, skills, tool descriptions — for contradictions, over-constraint, and"
+  default_prompt: "Use $context-audit for this task."

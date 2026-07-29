@@ -1,0 +1,4 @@
+interface:
+  display_name: "Quality Compose"
+  short_description: "Compose craft skills into one quality pass — prefer a strong single path over a noisy swarm."
+  default_prompt: "Use $quality-compose for this task."

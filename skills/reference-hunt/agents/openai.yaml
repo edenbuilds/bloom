@@ -1,0 +1,4 @@
+interface:
+  display_name: "Reference Hunt"
+  short_description: "Use existing source code as the specification when the user can't describe what they want in words. Use when the user points at a library, m"
+  default_prompt: "Use $reference-hunt for this task."

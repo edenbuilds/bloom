@@ -1,0 +1,4 @@
+interface:
+  display_name: "Humanise"
+  short_description: "Make product copy, UI microcopy, and agent narration sound human — concrete, warm, and specific."
+  default_prompt: "Use $humanise for this task."

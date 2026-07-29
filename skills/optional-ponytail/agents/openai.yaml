@@ -1,0 +1,4 @@
+interface:
+  display_name: "Optional Ponytail"
+  short_description: "Optional distinctive personality mode for product voice and agent narration. OFF by default."
+  default_prompt: "Use $optional-ponytail for this task."

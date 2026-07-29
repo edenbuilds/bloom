@@ -1,0 +1,4 @@
+interface:
+  display_name: "Brainstorm Prototypes"
+  short_description: "Generate several genuinely different throwaway variations (designs, approaches, drafts) for the user to react to. Use when the user can only"
+  default_prompt: "Use $brainstorm-prototypes for this task."

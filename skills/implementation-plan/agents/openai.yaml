@@ -1,0 +1,4 @@
+interface:
+  display_name: "Implementation Plan"
+  short_description: "Write an implementation plan that leads with the decisions the user is most likely to change, and buries the mechanical work at the bottom. "
+  default_prompt: "Use $implementation-plan for this task."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Interview Me"
+  short_description: "Interview the user one question at a time to resolve remaining ambiguity before implementation. Use when planning or brainstorming is done b"
+  default_prompt: "Use $interview-me for this task."

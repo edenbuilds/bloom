@@ -1,0 +1,4 @@
+interface:
+  display_name: "Harness Design"
+  short_description: "Design a coding agent harness across provider, loop, tools, context, sandbox, and permis"
+  default_prompt: "Use $harness-design for this task."

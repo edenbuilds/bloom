@@ -1,0 +1,4 @@
+interface:
+  display_name: "No AI Slop"
+  short_description: "Strip generic AI writing, UI, and code patterns. Use when copy, design, or diffs feel templated, padded, or interchangeable with any other AI product."
+  default_prompt: "Use $no-ai-slop for this task."

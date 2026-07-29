@@ -1,0 +1,4 @@
+interface:
+  display_name: "Progressive Disclosure"
+  short_description: "Split an oversized skill, CLAUDE.md, or spec into an entry file plus files that load only when they're needed."
+  default_prompt: "Use $progressive-disclosure for this task."

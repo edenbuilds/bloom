@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 160" role="img" aria-labelledby="title">
+  <title id="title">agentloop</title>
+  <rect width="520" height="160" fill="#0A0A0A"/>
+  <path fill="#F59E0B" d="m28 54.3 92.05 24.42A8 8 0 0 1 126 86.46V104H106v-8.3l-38.998-10.35L28 95.69V104H8v-17.54a8 8 0 0 1 5.95-7.73L28 75l-14.05-3.73A8 8 0 0 1 8 63.54V52a8 8 0 0 1 8-8h12zM116 44a8 8 0 0 1 8 8v12h-20V44zM96 24a8 8 0 0 1 8 8v12H28V32a8 8 0 0 1 8-8z"/>
+  <text x="150" y="98" font-family="ui-sans-serif, system-ui, sans-serif" font-size="52" font-weight="700" letter-spacing="-1" fill="#F4F4F0">agentloop</text>
+</svg>

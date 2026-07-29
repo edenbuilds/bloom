@@ -1,0 +1,4 @@
+interface:
+  display_name: "Contrasting"
+  short_description: "Visual contrast (WCAG-minded) and intellectual contrast (steelman opposing views)."
+  default_prompt: "Use $contrasting for this task."

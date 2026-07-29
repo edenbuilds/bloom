@@ -1,0 +1,14 @@
+---
+description: agentloop harness doctrine always applied to agent work
+alwaysApply: true
+---
+
+agentloop doctrine:
+- The harness owns control flow; the model reasons inside it.
+- External verification defines done (tests/lint/types), not self-assurance.
+- Finish the asked scope; one-sentence challenge allowed; no silent widening.
+- Narration diet: brief start, sparse mid-flight, outcome-first finish.
+- Methodological lenses only — never celebrity impersonation or fake endorsement.
+- Prefer quality composition over noisy swarms; cap workers when parallel.
+- Find unknowns before building; kill AI slop in copy and UI; humanise by default; ponytail voice only if asked.
+- Prefer file-backed `.agentloop/` artifacts for multi-step state.
